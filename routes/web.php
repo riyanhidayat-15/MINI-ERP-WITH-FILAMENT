@@ -2,6 +2,7 @@
 
 use App\Models\Company;
 use App\Models\Invoice;
+use App\Models\Quotation;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Route;
 
@@ -24,3 +25,18 @@ Route::get('/invoice/{invoice}/pdf', function (Invoice $invoice) {
 })
     ->middleware(['web', 'auth'])
     ->name('invoice.pdf');
+
+Route::get('/quotation/{quotation}/pdf', function (Quotation $quotation) {
+    $company = Company::first();
+
+    abort_if(! $company, 404, 'Data perusahaan belum diisi');
+
+    $pdf = Pdf::loadView('pdf.penawaran', [
+        'penawaran' => $quotation,
+        'company' => $company,
+    ]);
+
+    return $pdf->download("Surat-Penawaran-{$quotation->no_referensi}.pdf");
+})
+    ->middleware(['web', 'auth'])
+    ->name('quotation.pdf');

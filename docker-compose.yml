@@ -5,6 +5,7 @@ services:
             dockerfile: Dockerfile
         container_name: catering_saas_app
         restart: unless-stopped
+        command: php artisan serve --host=0.0.0.0 --port=8080 --no-reload
         ports:
             - "8000:8080"
         environment:
